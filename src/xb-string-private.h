@@ -27,13 +27,23 @@ xb_string_xml_escape(const gchar *str);
 gboolean
 xb_string_isspace(const gchar *str, gssize strsz);
 
-typedef struct __attribute__((packed)) {
+#ifdef _MSC_VER
+#pragma pack(push, 1)
+#endif
+typedef struct
+#ifndef _MSC_VER
+__attribute__((packed))
+#endif
+{
 	guint32 tlo;
 	guint16 tmi;
 	guint16 thi;
 	guint16 clo;
 	guint8 nde[6];
 } XbGuid;
+#ifdef _MSC_VER
+#pragma pack(pop)
+#endif
 
 gchar *
 xb_guid_to_string(XbGuid *guid) G_GNUC_NON_NULL(1);

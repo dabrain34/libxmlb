@@ -38,6 +38,10 @@ struct _XbStack {
  *
  * Since: 0.3.1
  **/
+#ifdef _MSC_VER
+/* MSVC does not support GCC statement expressions; fall back to heap allocation */
+#define xb_stack_new_inline(max_stack_size) xb_stack_new(max_stack_size)
+#else
 #define xb_stack_new_inline(max_stack_size)                                                        \
 	(G_GNUC_EXTENSION({                                                                        \
 		/* This function has to be static inline so we can use g_alloca(), which           \
@@ -52,6 +56,7 @@ struct _XbStack {
 		xsni_stack->max_size = xsni_max_size;                                              \
 		(XbStack *)xsni_stack;                                                             \
 	}))
+#endif
 
 XbStack *
 xb_stack_new(guint max_size);

@@ -82,12 +82,17 @@ warning_flags = [
 cc = meson.get_compiler('c')
 add_project_arguments(cc.get_supported_arguments(warning_flags), language : 'c')
 
-if not meson.is_cross_build()
+if not meson.is_cross_build() and cc.get_id() != 'msvc'
   add_project_arguments('-fstack-protector-strong', language : 'c')
 endif
 
 if cc.get_id() == 'msvc'
-  error('MSVC is not supported as it does not support __attribute__((cleanup))')
+  # Force-include MSVC compatibility header that provides g_autoptr/g_autofree/g_auto
+  # as plain variable declarations (automatic cleanup is not available on MSVC).
+  add_project_arguments(
+    '/FI' + meson.current_source_dir() / 'src' / 'xb-msvc-compat.h',
+    language: 'c'
+  )
 endif
 
 # enable full RELRO where possible

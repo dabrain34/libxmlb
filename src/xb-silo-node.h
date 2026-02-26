@@ -16,7 +16,14 @@ typedef enum {
 	XB_SILO_NODE_FLAG_IS_TOKENIZED = 1 << 1,
 } XbSiloNodeFlag;
 
-typedef struct __attribute__((packed)) {
+#ifdef _MSC_VER
+#pragma pack(push, 1)
+#endif
+typedef struct
+#ifndef _MSC_VER
+__attribute__((packed))
+#endif
+{
 	guint8 flags : 2;
 	guint8 attr_count : 6;
 	guint8 token_count;   /* ONLY when is_element */
@@ -31,10 +38,17 @@ typedef struct __attribute__((packed)) {
 			      */
 } XbSiloNode;
 
-typedef struct __attribute__((packed)) {
+typedef struct
+#ifndef _MSC_VER
+__attribute__((packed))
+#endif
+{
 	guint32 attr_name;  /* from strtab */
 	guint32 attr_value; /* from strtab */
 } XbSiloNodeAttr;
+#ifdef _MSC_VER
+#pragma pack(pop)
+#endif
 
 gchar *
 xb_silo_node_to_string(const XbSiloNode *self) G_GNUC_NON_NULL(1);

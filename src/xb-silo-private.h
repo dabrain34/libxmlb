@@ -16,7 +16,14 @@
 G_BEGIN_DECLS
 
 /* 32 bytes, native byte order */
-typedef struct __attribute__((packed)) {
+#ifdef _MSC_VER
+#pragma pack(push, 1)
+#endif
+typedef struct
+#ifndef _MSC_VER
+__attribute__((packed))
+#endif
+{
 	guint32 magic;
 	guint32 version;
 	XbGuid guid;
@@ -25,6 +32,9 @@ typedef struct __attribute__((packed)) {
 	guint32 strtab;
 	guint64 filesz;
 } XbSiloHeader;
+#ifdef _MSC_VER
+#pragma pack(pop)
+#endif
 
 #define XB_SILO_MAGIC_BYTES 0x624c4d58
 #define XB_SILO_VERSION	    0x00000009
